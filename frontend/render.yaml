@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: crypto-clarity-backend
+    env: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        value: clarity-db386
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON_PATH
+        value: /etc/secrets/serviceAccountKey.json
+      - key: STRIPE_PRICE_URL
+        value: https://buy.stripe.com/7sY6oJgHZ7bG1rwbar8Ra02
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: https://your-frontend-domain,http://localhost:5173
+    secretFiles:
+      - name: serviceAccountKey.json
+        path: /etc/secrets/serviceAccountKey.json
+        sync: false

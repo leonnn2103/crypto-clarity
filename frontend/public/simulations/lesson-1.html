@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Lesson 1 Simulation</title>
+    <style>body{background:#000;color:#0ff;font-family:Inter,Arial;padding:20px}</style>
+  </head>
+  <body>
+    <h1>Fake Crypto Trading Simulator (Sample)</h1>
+    <div id="app"></div>
+    <script>
+      let cash=1000, coin=0, price=100;
+      const app=document.getElementById('app');
+      function render(){app.innerHTML=<p>Cash: £ | Coin:  | Price: £</p>
+        <button onclick=buy()>Buy</button> <button onclick=sell()>Sell</button> <button onclick=tick()>Next Tick</button>}
+      function buy(){ if(cash>=price){ cash-=price; coin+=1; render(); }}
+      function sell(){ if(coin>=1){ coin-=1; cash+=price; render(); }}
+      function tick(){ price*= (0.95 + Math.random()*0.1); render(); }
+      render();
+    </script>
+  </body>
+</html>

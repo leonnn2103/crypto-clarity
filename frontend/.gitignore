@@ -1,0 +1,18 @@
+# Node
+node_modules/
+frontend/.env
+
+# Python
+__pycache__/
+*.pyc
+.env
+backend/.env
+backend/serviceAccountKey.json
+
+# Misc
+.DS_Store
+.idea/
+.vscode/
+
+# Build
+frontend/dist/
